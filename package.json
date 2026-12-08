@@ -21,7 +21,7 @@
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --project .storybook/tsconfig.json",
     "prepack": "pnpm run build",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
