@@ -1,0 +1,86 @@
+@source "./dist/components";
+
+@utility virtus-dark-theme {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --primary: #e5e5e5;
+  --primary-foreground: #171717;
+  --secondary: #262626;
+  --secondary-foreground: #fafafa;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --input: #d4d4d4;
+  --destructive: #f87171;
+  --link: #cbd5e1;
+  --button-outline: rgb(255 255 255 / 5%);
+  --button-outline-hover: rgb(255 255 255 / 10%);
+  --button-destructive-opacity: 20%;
+  --button-destructive-hover-opacity: 30%;
+  --button-destructive-ring-opacity: 40%;
+}
+
+@layer theme {
+  :root,
+  .light {
+    color-scheme: light;
+    --background: #fff;
+    --foreground: #0a192b;
+    --primary: #4f46e5;
+    --primary-foreground: #fff;
+    --secondary: #eef2ff;
+    --secondary-foreground: #4338ca;
+    --accent: #eef2ff;
+    --accent-foreground: #4338ca;
+    --input: #d6dfef;
+    --destructive: #dc2626;
+    --link: #4f46e5;
+    --button-outline: var(--background);
+    --button-outline-hover: var(--accent);
+    --button-destructive-opacity: 10%;
+    --button-destructive-hover-opacity: 20%;
+    --button-destructive-ring-opacity: 20%;
+  }
+
+  :root {
+    --ring: #a3a3a3;
+    --radius: 8px;
+  }
+
+  .dark {
+    @apply virtus-dark-theme;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-button-primary-hover: color-mix(in srgb, var(--primary) 90%, var(--background));
+  --color-button-secondary-hover: color-mix(in srgb, var(--secondary) 80%, var(--background));
+  --color-button-destructive: color-mix(
+    in srgb,
+    var(--destructive) var(--button-destructive-opacity),
+    transparent
+  );
+  --color-button-destructive-hover: color-mix(
+    in srgb,
+    var(--destructive) var(--button-destructive-hover-opacity),
+    transparent
+  );
+  --color-button-destructive-ring: color-mix(
+    in srgb,
+    var(--destructive) var(--button-destructive-ring-opacity),
+    transparent
+  );
+  --color-link: var(--link);
+  --radius-md: var(--radius);
+}
