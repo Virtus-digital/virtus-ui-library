@@ -1,13 +1,85 @@
 # Virtus UI
 
-Shared React 19 components and Tailwind CSS 4 design tokens for Virtus. Use
-Node 26 and pnpm 10 to build the library locally, matching the ERP workspace.
+Virtus UI is the shared React 19 component library for Virtus. It includes
+Tailwind CSS 4 theme tokens. Use Node 26 and pnpm 10, the same versions as ERP.
+
+## Local setup without a registry
+
+Clone the two repositories into the same parent folder.
+
+```text
+workspace/
+├── virtus-ui/
+└── Virtus-ERP/
+```
+
+Build the library from the parent folder.
 
 ```sh
-pnpm install
-pnpm build
-pnpm typecheck
+(cd virtus-ui && pnpm install --frozen-lockfile && pnpm build)
 ```
+
+Admin already points to the local checkout with
+`"@virtus/ui": "file:../../../virtus-ui"` in `apps/admin-web/package.json`.
+That path starts from the folder containing the manifest.
+
+If you need to configure Admin, copy `apps/admin-web/.env.example` to
+`apps/admin-web/.env.local` and fill in the values. Then run these commands
+from the `Virtus-ERP` root.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm --filter @virtus/admin-web dev
+```
+
+Open [the Button preview](http://localhost:3000/ui-preview) and use the
+Dark mode switch in the top bar to try both themes.
+
+pnpm loads `@virtus/ui` from the sibling folder and uses the app's copy
+of React. You can use `@virtus/ui` before it is published. pnpm may still
+download other dependencies on the first install.
+
+When you change the library, run these commands from the ERP root to
+rebuild it and refresh Admin's copy.
+
+```sh
+(cd ../virtus-ui && pnpm build)
+pnpm --filter @virtus/admin-web update @virtus/ui
+```
+
+### Connect another React app
+
+Build `virtus-ui` first, then run this from your React app. The command
+assumes your app and the library are in the same parent folder. Adjust the
+path to match your layout.
+
+```sh
+pnpm add file:../virtus-ui
+```
+
+### Use `pnpm link` for local development
+
+Use a link when you're editing the library and want your app to pick up
+each build. Install and build `virtus-ui` first, then run this from the
+React app next to it.
+
+```sh
+pnpm link ../virtus-ui
+```
+
+The app now points directly to the library checkout. Run `pnpm dev` in
+`virtus-ui` to rebuild as you edit.
+
+A linked checkout uses its own dependencies, so the library and the app
+can end up loading separate copies of React. If that happens, switch to a
+`file:` dependency so pnpm uses the app's copy for both.
+[pnpm link documentation](https://pnpm.io/10.x/cli/link)
+
+For Next.js apps, Turbopack needs access to the linked checkout. If the
+library is outside the app's configured root, set `turbopack.root` to the
+folder that contains both checkouts or add the library as an additional root. [Turbopack root configuration](https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory)
+
+### Import the theme and Button
 
 Import the theme in the app's Tailwind entry stylesheet.
 
@@ -16,10 +88,10 @@ Import the theme in the app's Tailwind entry stylesheet.
 @import "@virtus/ui/theme.css";
 ```
 
-The app selects the palette. Add `.dark` or `.light` to select a palette for the document or a section. To
-follow the system preference, apply `virtus-dark-theme` inside the app’s
-`prefers-color-scheme: dark` media query. Override the semantic CSS variables
-in the app stylesheet to customize branding.
+Add `.dark` or `.light` to the document or to the section you want to
+theme. To follow the system preference, apply `virtus-dark-theme` in the
+app's `prefers-color-scheme: dark` media query. Set the CSS variables in
+your app's stylesheet if you need different brand colors.
 
 ```tsx
 import { Button } from '@virtus/ui/components/button';
@@ -29,10 +101,6 @@ import { Button } from '@virtus/ui/components/button';
 <Button asChild variant="link"><a href="/orders">Orders</a></Button>
 ```
 
-Children can include leading or trailing icons and a `<kbd>` shortcut. Supply
-an accessible label for icon-only buttons. With `asChild`, pass a single element that forwards its props and children.
-
-For local consumer testing, build this checkout first. A consumer can link it
-with `pnpm link /path/to/virtus-ui`. A pnpm consumer can also install the
-directory as a `file:` dependency to resolve React peers from the app. The
-package is configured for restricted publishing when a registry is available.
+Put icons before or after the button text. Use `<kbd>` for a keyboard
+shortcut and give icon-only buttons an accessible label. With `asChild`,
+pass one element that forwards its props and children.
