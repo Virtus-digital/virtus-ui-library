@@ -3,6 +3,22 @@
 Virtus UI is the shared React 19 component library for Virtus. It includes
 Tailwind CSS 4 theme tokens. Use Node 26 and pnpm 10, the same versions as ERP.
 
+## Install the published package
+
+Once Virtus publishes `@virtus/ui`, make sure you have read access to the
+package. If Virtus uses a separate registry, configure the `@virtus` scope to
+use that registry in `.npmrc` and authenticate as instructed by the registry.
+
+From the React app that will use the library, run:
+
+```sh
+pnpm add @virtus/ui
+```
+
+Then [import the theme and Button](#import-the-theme-and-button). Apps using
+the published package can install it with their other dependencies on a fresh
+checkout. [pnpm add](https://pnpm.io/10.x/cli/add) · [Registry configuration for scopes](https://docs.npmjs.com/cli/v11/using-npm/scope/#associating-a-scope-with-a-registry)
+
 ## Local setup without a registry
 
 Clone the two repositories into the same parent folder.
@@ -31,9 +47,6 @@ from the `Virtus-ERP` root.
 pnpm install --frozen-lockfile
 pnpm --filter @virtus/admin-web dev
 ```
-
-Open [the Button preview](http://localhost:3000/ui-preview) and use the
-Dark mode switch in the top bar to try both themes.
 
 pnpm loads `@virtus/ui` from the sibling folder and uses the app's copy
 of React. You can use `@virtus/ui` before it is published. pnpm may still
