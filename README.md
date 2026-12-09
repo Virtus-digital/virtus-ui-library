@@ -5,14 +5,14 @@ Tailwind CSS 4 theme tokens. Use Node 26 and pnpm 10, the same versions as ERP.
 
 ## Install the published package
 
-Once Virtus publishes `@virtus/ui`, make sure you have read access to the
+Once Virtus publishes `@virtusdigital/ui`, make sure you have read access to the
 package. If Virtus uses a separate registry, configure the `@virtus` scope to
 use that registry in `.npmrc` and authenticate as instructed by the registry.
 
 From the React app that will use the library, run:
 
 ```sh
-pnpm add @virtus/ui
+pnpm add @virtusdigital/ui
 ```
 
 Then [import the theme and Button](#import-the-theme-and-button). Apps using
@@ -36,7 +36,7 @@ Build the library from the parent folder.
 ```
 
 Admin already points to the local checkout with
-`"@virtus/ui": "file:../../../virtus-ui"` in `apps/admin-web/package.json`.
+`"@virtusdigital/ui": "file:../../../virtusdigital-ui"` in `apps/admin-web/package.json`.
 That path starts from the folder containing the manifest.
 
 If you need to configure Admin, copy `apps/admin-web/.env.example` to
@@ -48,8 +48,8 @@ pnpm install --frozen-lockfile
 pnpm --filter @virtus/admin-web dev
 ```
 
-pnpm loads `@virtus/ui` from the sibling folder and uses the app's copy
-of React. You can use `@virtus/ui` before it is published. pnpm may still
+pnpm loads `@virtusdigital/ui` from the sibling folder and uses the app's copy
+of React. You can use `@virtusdigital/ui` before it is published. pnpm may still
 download other dependencies on the first install.
 
 When you change the library, run these commands from the ERP root to
@@ -57,7 +57,7 @@ rebuild it and refresh Admin's copy.
 
 ```sh
 (cd ../virtus-ui && pnpm build)
-pnpm --filter @virtus/admin-web update @virtus/ui
+pnpm --filter @virtus/admin-web update @virtusdigital/ui
 ```
 
 ### Connect another React app
@@ -98,7 +98,7 @@ Import the theme in the app's Tailwind entry stylesheet.
 
 ```css
 @import "tailwindcss";
-@import "@virtus/ui/theme.css";
+@import "@virtusdigital/ui/theme.css";
 ```
 
 Add `.dark` or `.light` to the document or to the section you want to
@@ -107,7 +107,7 @@ app's `prefers-color-scheme: dark` media query. Set the CSS variables in
 your app's stylesheet if you need different brand colors.
 
 ```tsx
-import { Button } from '@virtus/ui/components/button';
+import { Button } from '@virtusdigital/ui/components/button';
 
 <Button variant="outline" size="sm">View orders</Button>
 <Button loading>Saving</Button>
