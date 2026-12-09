@@ -12,7 +12,10 @@ permissions:
 
 jobs:
   publish:
-    runs-on: virtusdigital-arc
+    # GitHub-hosted on purpose: npm trusted publishing needs a GitHub-hosted
+    # runner, and the virtusdigital-arc image lacks libatomic.so.1, which
+    # Node 26 needs.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
 
