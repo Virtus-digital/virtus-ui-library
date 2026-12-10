@@ -1,5 +1,5 @@
 {
-  "name": "@virtus/ui",
+  "name": "@virtusdigital/ui",
   "version": "0.1.0",
   "description": "Shared React components and design tokens for Virtus",
   "type": "module",
@@ -59,6 +59,6 @@
     "vitest": "latest"
   },
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   }
 }
