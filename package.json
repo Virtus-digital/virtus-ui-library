@@ -16,6 +16,30 @@
       "types": "./dist/components/button.d.ts",
       "default": "./dist/components/button.js"
     },
+    "./components/alert": {
+      "types": "./dist/components/alert.d.ts",
+      "default": "./dist/components/alert.js"
+    },
+    "./components/card": {
+      "types": "./dist/components/card.d.ts",
+      "default": "./dist/components/card.js"
+    },
+    "./components/field": {
+      "types": "./dist/components/field.d.ts",
+      "default": "./dist/components/field.js"
+    },
+    "./components/input": {
+      "types": "./dist/components/input.d.ts",
+      "default": "./dist/components/input.js"
+    },
+    "./components/input-group": {
+      "types": "./dist/components/input-group.d.ts",
+      "default": "./dist/components/input-group.js"
+    },
+    "./components/label": {
+      "types": "./dist/components/label.d.ts",
+      "default": "./dist/components/label.js"
+    },
     "./theme.css": "./theme.css"
   },
   "scripts": {
