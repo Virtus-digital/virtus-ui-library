@@ -5,11 +5,8 @@ Tailwind CSS 4 theme tokens. Use Node 26 and pnpm 10, the same versions as ERP.
 
 ## Install the published package
 
-Once Virtus publishes `@virtusdigital/ui`, make sure you have read access to the
-package. If Virtus uses a separate registry, configure the `@virtus` scope to
-use that registry in `.npmrc` and authenticate as instructed by the registry.
-
-From the React app that will use the library, run:
+`@virtusdigital/ui` is available on the public npm registry. From the React app
+that will use the library, run:
 
 ```sh
 pnpm add @virtusdigital/ui
@@ -36,7 +33,7 @@ Build the library from the parent folder.
 ```
 
 Admin already points to the local checkout with
-`"@virtusdigital/ui": "file:../../../virtusdigital-ui"` in `apps/admin-web/package.json`.
+`"@virtusdigital/ui": "file:../../../virtus-ui"` in `apps/admin-web/package.json`.
 That path starts from the folder containing the manifest.
 
 If you need to configure Admin, copy `apps/admin-web/.env.example` to
