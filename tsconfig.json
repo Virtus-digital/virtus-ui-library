@@ -11,5 +11,5 @@
     "isolatedDeclarations": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["src"]
+  "include": ["src", "css.d.ts"]
 }

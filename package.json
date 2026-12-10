@@ -16,13 +16,40 @@
       "types": "./dist/components/button.d.ts",
       "default": "./dist/components/button.js"
     },
+    "./components/alert": {
+      "types": "./dist/components/alert.d.ts",
+      "default": "./dist/components/alert.js"
+    },
+    "./components/card": {
+      "types": "./dist/components/card.d.ts",
+      "default": "./dist/components/card.js"
+    },
+    "./components/field": {
+      "types": "./dist/components/field.d.ts",
+      "default": "./dist/components/field.js"
+    },
+    "./components/input": {
+      "types": "./dist/components/input.d.ts",
+      "default": "./dist/components/input.js"
+    },
+    "./components/input-group": {
+      "types": "./dist/components/input-group.d.ts",
+      "default": "./dist/components/input-group.js"
+    },
+    "./components/label": {
+      "types": "./dist/components/label.d.ts",
+      "default": "./dist/components/label.js"
+    },
     "./theme.css": "./theme.css"
   },
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
-    "typecheck": "tsc --noEmit",
-    "prepack": "pnpm run build"
+    "typecheck": "tsc --noEmit && tsc --project .storybook/tsconfig.json",
+    "prepack": "pnpm run build",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "test-storybook": "vitest --project storybook run"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -35,12 +62,25 @@
     "tailwind-merge": "^3.0.0"
   },
   "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.3",
+    "@storybook/addon-docs": "^11.0.3",
+    "@storybook/addon-themes": "^11.0.3",
+    "@storybook/addon-vitest": "^11.0.3",
+    "@storybook/react-vite": "^11.0.3",
+    "@tailwindcss/vite": "4.3.3",
+    "@types/node": "^22",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@vitest/browser-playwright": "latest",
+    "@vitest/coverage-v8": "latest",
+    "playwright": "latest",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "storybook": "^11.0.3",
+    "tailwindcss": "4.3.3",
     "tsdown": "^0.23.9",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "latest"
   },
   "publishConfig": {
     "access": "public"
