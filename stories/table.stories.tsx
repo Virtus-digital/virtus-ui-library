@@ -15,6 +15,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  type TableSortDirection,
+  TableSortHead,
 } from "../src/components/table";
 
 const meta = preview.meta({
@@ -162,6 +164,90 @@ export const Selectable = meta.story({
     await expect(selectAll).toBeChecked();
     await userEvent.click(selectAll);
     await expect(canvas.getByRole("checkbox", { name: "Select Ayşe Yılmaz" })).not.toBeChecked();
+  },
+});
+
+const products = [
+  { sku: "BDY-1001-KR-03", name: "Pamuklu kısa kollu body", price: 449.9, stock: 12 },
+  { sku: "EMZ-1304-PM-06", name: "Silikon bebek emziği", price: 179.9, stock: 0 },
+  { sku: "PST-1708-YS", name: "Kompakt bebek arabası", price: 5990, stock: 3 },
+] as const;
+
+type SortKey = "name" | "price" | "stock";
+
+function SortableTable() {
+  const [sort, setSort] = useState<{ key: SortKey; direction: TableSortDirection }>({
+    key: "name",
+    direction: "ascending",
+  });
+  const directionOf = (key: SortKey) => (sort.key === key ? sort.direction : "none");
+  const toggle = (key: SortKey) =>
+    setSort({
+      key,
+      direction: directionOf(key) === "ascending" ? "descending" : "ascending",
+    });
+  const rows = [...products].sort((a, b) => {
+    const order = a[sort.key] < b[sort.key] ? -1 : a[sort.key] > b[sort.key] ? 1 : 0;
+    return sort.direction === "descending" ? -order : order;
+  });
+  const price = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2 });
+
+  return (
+    <Table>
+      <TableCaption>Products</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableSortHead sortDirection={directionOf("name")} onSort={() => toggle("name")}>
+            Product
+          </TableSortHead>
+          <TableSortHead
+            className="text-right"
+            sortDirection={directionOf("price")}
+            onSort={() => toggle("price")}
+          >
+            Price (₺)
+          </TableSortHead>
+          <TableSortHead
+            className="text-right"
+            sortDirection={directionOf("stock")}
+            onSort={() => toggle("stock")}
+          >
+            Stock
+          </TableSortHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {rows.map((product) => (
+          <TableRow key={product.sku}>
+            <TableCell>
+              <div className="font-medium">{product.name}</div>
+              <div className="text-muted-foreground">{product.sku}</div>
+            </TableCell>
+            <TableCell className="text-right tabular-nums">{price.format(product.price)}</TableCell>
+            <TableCell className="text-right tabular-nums">{product.stock}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+
+export const Sortable = meta.story({
+  render: () => <SortableTable />,
+  play: async ({ canvas, userEvent }) => {
+    const productHeader = canvas.getByRole("columnheader", { name: "Product" });
+    const priceHeader = canvas.getByRole("columnheader", { name: "Price (₺)" });
+    await expect(productHeader).toHaveAttribute("aria-sort", "ascending");
+    await expect(priceHeader).toHaveAttribute("aria-sort", "none");
+
+    await userEvent.click(canvas.getByRole("button", { name: "Price (₺)" }));
+    await expect(priceHeader).toHaveAttribute("aria-sort", "ascending");
+    await expect(productHeader).toHaveAttribute("aria-sort", "none");
+    await expect(canvas.getAllByRole("row")[1]).toHaveTextContent("Silikon bebek emziği");
+
+    await userEvent.click(canvas.getByRole("button", { name: "Price (₺)" }));
+    await expect(priceHeader).toHaveAttribute("aria-sort", "descending");
+    await expect(canvas.getAllByRole("row")[1]).toHaveTextContent("Kompakt bebek arabası");
   },
 });
 

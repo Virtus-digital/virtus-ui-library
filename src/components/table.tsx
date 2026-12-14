@@ -1,3 +1,4 @@
+import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import type { ComponentPropsWithRef, ReactElement } from "react";
 import { twMerge } from "tailwind-merge";
 
@@ -77,6 +78,41 @@ export function TableHead({ className, ...props }: ComponentPropsWithRef<"th">):
       )}
       {...props}
     />
+  );
+}
+
+export type TableSortDirection = "ascending" | "descending" | "none";
+
+export type TableSortHeadProps = Omit<ComponentPropsWithRef<"th">, "aria-sort" | "onClick"> & {
+  /** Sets `aria-sort` on the header and picks the arrow icon. */
+  sortDirection?: TableSortDirection;
+  /** Called when the header button is clicked. The table decides the next direction. */
+  onSort?: () => void;
+};
+
+const sortIcons = { ascending: ArrowUp, descending: ArrowDown, none: ArrowUpDown } as const;
+
+/** A column header with a sort button. Align it with `className`, such as `text-right` for numbers. */
+export function TableSortHead({
+  children,
+  sortDirection = "none",
+  onSort,
+  ...props
+}: TableSortHeadProps): ReactElement {
+  const Icon = sortIcons[sortDirection];
+  return (
+    <TableHead aria-sort={sortDirection} {...props}>
+      <button
+        type="button"
+        data-slot="table-sort-button"
+        data-sorted={sortDirection !== "none" || undefined}
+        onClick={onSort}
+        className="-mx-1.5 inline-flex items-center gap-1 rounded-md px-1.5 py-1 font-medium outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 data-[sorted]:text-foreground"
+      >
+        {children}
+        <Icon aria-hidden="true" className="size-3.5 shrink-0" />
+      </button>
+    </TableHead>
   );
 }
 
