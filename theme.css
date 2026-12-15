@@ -14,6 +14,8 @@
   --accent-foreground: #fafafa;
   --input: #d4d4d4;
   --destructive: #f87171;
+  --success: #34d399;
+  --warning: #fbbf24;
   --link: #cbd5e1;
   --button-outline: rgb(255 255 255 / 5%);
   --button-outline-hover: rgb(255 255 255 / 10%);
@@ -38,6 +40,8 @@
     --accent-foreground: #4338ca;
     --input: #d6dfef;
     --destructive: #dc2626;
+    --success: #047857;
+    --warning: #92400e;
     --link: #4f46e5;
     --button-outline: var(--background);
     --button-outline-hover: var(--accent);
@@ -71,6 +75,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
   --color-button-primary-hover: color-mix(in srgb, var(--primary) 90%, var(--background));
   --color-button-secondary-hover: color-mix(in srgb, var(--secondary) 80%, var(--background));
   --color-button-destructive: color-mix(
