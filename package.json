@@ -1,6 +1,6 @@
 {
   "name": "@virtusdigital/ui",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Shared React components and design tokens for Virtus",
   "repository": {
     "type": "git",
